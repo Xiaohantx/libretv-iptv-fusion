@@ -1,0 +1,16 @@
+services:
+  libretv-fusion:
+    build:
+      context: .
+      args:
+        IPTV_TAG: "5.5.0"
+    container_name: libretv-fusion
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PASSWORD: ${PASSWORD:-change-me-please}
+      IPTV_PASS: ${IPTV_PASS:-}
+      # mhost: https://your-domain.example
+    volumes:
+      - ./iptv-data:/iptv/data

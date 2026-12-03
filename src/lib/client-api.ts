@@ -105,8 +105,34 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+export interface IptvStatusResponse {
+  online: boolean;
+  channelCount: number;
+  hasPass: boolean;
+  m3uPath: string;
+  epgPath: string;
+  adminPath: string | null;
+  message: string;
+}
+
 export const api = {
   status: () => request<AuthStatusResponse>('/api/status'),
+
+  iptvStatus: () => request<IptvStatusResponse>('/api/iptv/status', { cache: 'no-store' }),
+
+  importYangshipinCookie: (cookie: string) =>
+    request<{
+      success: boolean;
+      authenticated: boolean;
+      nickname: string;
+      vip: boolean;
+      message: string;
+    }>('/api/iptv/yangshipin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cookie }),
+      cache: 'no-store',
+    }),
 
   login: (password: string) =>
     request<{ success: boolean }>('/api/auth', {
